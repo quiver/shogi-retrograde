@@ -1,0 +1,15 @@
+[project]
+name = "shogi-retrograde-z3"
+version = "0.1.0"
+description = "『盤上のファンタジア』第1番の図が先手番では現れないことを、Z3で確かめる"
+license = "MIT"
+requires-python = ">=3.15"
+dependencies = ["z3-solver==5.5.0.0"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "python-shogi==1.2.2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-n auto"

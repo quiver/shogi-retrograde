@@ -1,0 +1,6 @@
+name = "shogi-retrograde-lean4"
+version = "0.1.0"
+defaultTargets = ["Wakashima"]
+
+[[lean_lib]]
+name = "Wakashima"

@@ -1,0 +1,34 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  z3:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: z3
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --locked pytest
+
+  lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean4
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: ./lean4/crosscheck.py
+
+  proofgame:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: ./proofgame/proofgame.py
