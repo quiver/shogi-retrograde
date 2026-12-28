@@ -4,8 +4,10 @@ VS Codeでは、#evalの行にカーソルを置くと、結果がInfoViewに表
 CLIでは、`lean Side.lean`で実行する。
 -/
 
--- 先手と後手のどちらの側かを表す型
+-- 先手と後手のどちらの側かを表す型。derivingは、値の比較と表示の方法を自動で用意する
 inductive Side | sente | gote deriving DecidableEq, Repr
+
+-- Side.senteを、senteと短く書けるようにする
 open Side
 
 -- 相手の側を返す関数

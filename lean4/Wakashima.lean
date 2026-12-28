@@ -205,7 +205,7 @@ def lastGote (b : Board) (hand : Nat) : List (Sq × Option Kind × Move) :=
     (none :: allKinds.map some).flatMap fun c =>
       (lastSente (undoKing b x c) hand).map fun m => (x, c, m)
 
-/-! ## 6. 逆算の候補に漏れがないこと -/
+/-! ## 6. 局面の戻し方に見落としがないこと -/
 
 /-- 利きの終点から逆向きに進めば、1マス先まで届く -/
 theorem ray_extend {b : Board} {d : Dir} {s : Sq} (hs : onBoard s) :
@@ -404,7 +404,7 @@ theorem lastGote_complete {q r : State} (hq : NoCheck q)
 
 /-! ## 7. 手番の証明 -/
 
-/-- 逆算した候補は1つも残らない -/
+/-- 2手戻せる局面は1つもない -/
 theorem candidates_empty : lastGote problem 0 = [] := by decide +kernel
 
 /-- 問題図は初期局面ではない (9九の香がない) -/
@@ -419,7 +419,7 @@ theorem not_one_step : ¬ Step initial ⟨problem, 0, sente⟩ := by
   generalize hg : (⟨problem, 0, sente⟩ : State) = g at h
   cases h <;> (injection hg with _ _ ht; simp [initial, Side.other] at ht)
 
-/-- 初期局面から先手番の問題図にたどり着けるなら、逆算した候補は空ではない -/
+/-- 初期局面から先手番の問題図にたどり着けるなら、2手戻した局面の候補は空ではない -/
 theorem if_reached : Reachable initial Step ⟨problem, 0, sente⟩ → lastGote problem 0 ≠ [] := by
   intro h
   obtain ⟨q, r, hq, h1, h2⟩ := last_two h problem_ne_initial not_one_step
@@ -442,7 +442,7 @@ theorem needs_empty_hand :
 theorem needs_lance39 :
     (36, none, ⟨none, 38, lance, false⟩) ∈ lastGote (put problem 39 none) 0 := by decide +kernel
 
-/-! ## 9. 駒打ちの逆算を省くと候補が消える局面 -/
+/-! ## 9. 駒打ちの取り消しを省くと候補が消える局面 -/
 
 /-- 後手玉が3六、先手玉が9九にいて、先手が▲3九香と打った盤 -/
 def lanceDrop : Board := ofList [(36, gote, king), (99, sente, king), (39, sente, lance)]
